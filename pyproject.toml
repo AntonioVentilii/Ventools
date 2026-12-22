@@ -1,0 +1,121 @@
+# Tool settings only: Ventools is not a package, so there is no [project] table.
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.format]
+quote-style = "single"
+# Baseline: files not yet formatted. Only shrinks; a file leaves the list once formatted.
+exclude = [
+    "bbg/eqs.py",
+    "bbg/historical_data.py",
+    "bbg/intraday_bar.py",
+    "bbg/intraday_tick.py",
+    "bbg/logger.py",
+    "bbg/reference_data.py",
+    "bbg/request.py",
+    "bbg/terminal.py",
+    "bbg/utils.py",
+    "email.py",
+    "finance.py",
+    "prompt.py",
+    "submodule_manager.py",
+    "webdriver.py",
+]
+
+[tool.ruff.lint]
+select = [
+    "F", "E", "W", "I", "B", "UP", "SIM", "RET", "PIE", "C4", "RUF", "PGH",
+    "ERA",      # rule 9: no commented-out code
+    "FBT",      # rule 9: no boolean flag parameters
+    "TRY002",   # rule 6: explicit error types, not bare Exception
+    "C90",      # rule 9: no god functions
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-positional-args = 5
+max-branches = 12
+max-returns = 6
+max-statements = 50
+
+# Baseline: the violations on main when the gate landed. Only shrinks: remove a code once its file is clean.
+[tool.ruff.lint.per-file-ignores]
+"bbg/eqs.py" = ["B905", "C408", "RUF021", "UP004", "UP008"]
+"bbg/historical_data.py" = ["C408", "PLR0913", "PLR0917", "RET504", "RUF005", "RUF021", "UP004"]
+"bbg/intraday_bar.py" = ["C408", "PLR0913", "PLR0917", "UP004"]
+"bbg/intraday_tick.py" = ["C408", "PLR0913", "PLR0917", "RUF021", "UP004"]
+"bbg/logger.py" = ["UP031"]
+"bbg/reference_data.py" = ["B905", "C408", "PLR0913", "PLR0917", "RET504", "RUF021", "UP004", "UP031"]
+"bbg/request.py" = ["RET503", "TRY002", "UP004", "UP031"]
+"bbg/terminal.py" = ["C408", "PLR0913", "PLR0917", "RET508", "RUF021", "TRY002", "UP004", "UP031"]
+"bbg/utils.py" = ["C901", "ERA001", "PLR0911", "PLR0912", "RET504", "RET505", "TRY002", "UP004", "UP031"]
+"credentials.py" = ["UP009"]
+"email.py" = ["E501", "ERA001", "FBT001", "FBT002", "PLR0913", "PLR0917", "RUF013", "UP009"]
+"finance.py" = ["RET504", "RUF013", "SIM108"]
+"prompt.py" = ["FBT001", "FBT002", "RET505", "RUF013", "SIM108", "UP009", "UP031"]
+"stay_up.py" = ["ERA001", "RUF015", "SIM201"]
+"webdriver.py" = ["C901", "FBT001", "FBT002", "FBT003", "PLR0912", "PLR0913", "PLR0917", "RET504", "RUF013", "UP009"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+# blpapi, win32com, easygui, pyautogui and screeninfo ship no type information.
+ignore_missing_imports = true
+
+# Baseline: the error codes each module still raises under strict mode. Only shrinks.
+[[tool.mypy.overrides]]
+module = "bbg.eqs"
+disable_error_code = ["func-returns-value", "no-untyped-call", "no-untyped-def", "union-attr", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "bbg.historical_data"
+disable_error_code = ["func-returns-value", "no-untyped-call", "no-untyped-def", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = ["bbg.intraday_bar", "bbg.intraday_tick"]
+disable_error_code = ["no-untyped-call", "no-untyped-def", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "bbg.logger"
+disable_error_code = ["attr-defined", "func-returns-value", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "bbg.reference_data"
+disable_error_code = ["func-returns-value", "no-untyped-call", "no-untyped-def", "union-attr", "var-annotated"]
+
+[[tool.mypy.overrides]]
+module = "bbg.request"
+disable_error_code = ["no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "bbg.terminal"
+disable_error_code = ["no-untyped-call", "no-untyped-def", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "bbg.utils"
+disable_error_code = ["call-arg", "misc", "no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "email"
+disable_error_code = ["assignment", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = ["finance", "prompt"]
+disable_error_code = ["assignment", "no-any-return"]
+
+[[tool.mypy.overrides]]
+module = ["stay_up", "submodule_manager"]
+disable_error_code = ["no-untyped-call", "no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "webdriver"
+disable_error_code = ["assignment", "no-untyped-call", "no-untyped-def"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
