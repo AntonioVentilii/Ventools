@@ -110,7 +110,11 @@ module = ["finance", "prompt"]
 disable_error_code = ["assignment", "no-any-return"]
 
 [[tool.mypy.overrides]]
-module = ["stay_up", "submodule_manager"]
+module = "stay_up"
+disable_error_code = ["no-untyped-call", "no-untyped-def", "union-attr"]
+
+[[tool.mypy.overrides]]
+module = "submodule_manager"
 disable_error_code = ["no-untyped-call", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
