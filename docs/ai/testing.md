@@ -20,5 +20,8 @@ There are no tests yet. The first pull request that adds one sets up what this p
 From the repository root, once the first test lands:
 
 ```bash
-python -m pytest
+pytest
 ```
+
+Not `python -m pytest`: it puts the repository root on `sys.path`, where `email.py` shadows the standard `email`
+package, and pytest fails to start.
