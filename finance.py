@@ -11,6 +11,8 @@ user_agent_headers = {
                   'Chrome/91.0.4472.124 Safari/537.36'
 }
 
+REQUEST_TIMEOUT_SECONDS = 10
+
 
 def cross(c1: str, c2: str, sep: str = '') -> str:
     """
@@ -57,20 +59,16 @@ def fx_rate(from_curr: str, to_curr: str, proxies: dict[str, str] = None) -> flo
         float: The exchange rate from the base currency to the target currency.
 
     Raises:
+        requests.RequestException: If the request fails or times out, or Yahoo Finance does not quote the pair.
         KeyError: If the JSON response from Yahoo Finance API does not contain the expected data.
     """
-
-    mapper = {
-        'cnh': 'cny'
-    }
-    from_curr = mapper.get(from_curr.lower(), from_curr)
-    to_curr = mapper.get(to_curr.lower(), to_curr)
 
     if from_curr.lower() == to_curr.lower():
         return 1  # Return 1 if the base and target currencies are the same
 
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{from_curr}{to_curr}=X'
-    r = requests.get(url, proxies=proxies, headers=user_agent_headers)
+    r = requests.get(url, proxies=proxies, headers=user_agent_headers, timeout=REQUEST_TIMEOUT_SECONDS)
+    r.raise_for_status()
 
     ret = r.json()['chart']['result'][0]['meta']['regularMarketPrice']
 
