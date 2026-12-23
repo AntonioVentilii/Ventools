@@ -16,6 +16,9 @@ def cross(c1: str, c2: str, sep: str = '') -> str:
     """
     Returns the cross currency pair given currency 1 and currency 2 according to market convention.
 
+    The convention covers precious metals and the G10 currencies, against each other and against any other currency.
+    Two currencies outside that list have no ranking and stay in the order given.
+
     Args:
         c1 (str): Currency 1.
         c2 (str): Currency 2.
@@ -27,12 +30,19 @@ def cross(c1: str, c2: str, sep: str = '') -> str:
     priority = {
         'xau': 1,
         'xag': 2,
-        'eur': 3,
-        'gbp': 4,
-        'aud': 5,
-        'nzd': 6,
-        'usd': 7,
-        'chf': 1e6
+        'xpt': 3,
+        'xpd': 4,
+        'eur': 5,
+        'gbp': 6,
+        'aud': 7,
+        'nzd': 8,
+        'usd': 9,
+        'cad': 10,
+        'chf': 11,
+        'nok': 12,
+        'sek': 13,
+        # The yen is quoted after the currencies not listed here too (SGDJPY, MXNJPY).
+        'jpy': 1e6
     }
     if sep is None:
         sep = ''
