@@ -16,8 +16,6 @@ FILE_LINES_BASELINE: dict[str, int] = {}
 
 DASH = re.compile('\u2014|\\s\u2013\\s')
 
-TEXT_SUFFIXES = {'.py', '.md', '.txt', '.toml', '.yml', '.yaml', '.json', '.bat', '.cfg', '.ini', ''}
-
 
 def tracked_files() -> list[Path]:
     listing = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout
@@ -39,9 +37,11 @@ def file_size_errors(paths: list[Path]) -> list[str]:
 def dash_errors(paths: list[Path]) -> list[str]:
     errors = []
     for path in paths:
-        if path.suffix not in TEXT_SUFFIXES:
+        content = path.read_bytes()
+        # A NUL byte is how git tells a binary file from text: no list of suffixes to keep complete.
+        if b'\0' in content:
             continue
-        for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), start=1):
+        for number, line in enumerate(content.decode('utf-8', errors='replace').splitlines(), start=1):
             if DASH.search(line):
                 errors.append(f'{path}:{number}: em dash or spaced en dash (rule 14)')
     return errors
