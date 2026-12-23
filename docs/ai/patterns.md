@@ -23,7 +23,8 @@ Each request type is a pair in its own module:
 
 `Terminal.execute()` ([`bbg/terminal.py:44`](../../bbg/terminal.py)) owns the session: it opens it, sends the
 request, routes `PARTIAL_RESPONSE` and `RESPONSE` events to `on_event`, raises the collected security and field
-errors unless the request ignores them, and always stops the session. Each request type has a `get_*` entry point
+errors unless the request ignores them, and stops the session once it has started (a session whose `start()` fails
+is not stopped). Each request type has a `get_*` entry point
 on `Terminal` that builds the request and calls `execute()`
 ([`bbg/terminal.py:73`](../../bbg/terminal.py)).
 

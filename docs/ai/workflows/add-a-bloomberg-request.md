@@ -10,6 +10,7 @@ A new request to the Bloomberg API, following the pair pattern in [`patterns.md`
 3. Add a `get_<name>()` entry point on `Terminal` in [`bbg/terminal.py`](../../../bbg/terminal.py) that builds the
    request and returns `self.execute(req)`.
 4. Add the request and its entry point to [`reusability.md`](../reusability.md) and the module to the layout in
-   [`AGENTS.md`](../../../AGENTS.md).
+   [`AGENTS.md`](../../../AGENTS.md). [`structure.md`](../structure.md) changes only if the request changes where a
+   kind of code goes or which way imports point.
 5. Test `get_bbg_request()` and `on_event()` with fake blpapi objects ([`testing.md`](../testing.md)); a real
    session is run by a person.

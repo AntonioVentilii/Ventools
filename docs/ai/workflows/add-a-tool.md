@@ -11,6 +11,7 @@ A new module at the root, as `credentials.py`, `finance.py` and the others were 
 4. Import nothing from the other root modules ([`structure.md`](../structure.md#which-way-imports-point)).
 5. A new third-party package goes in [`requirements.txt`](../../../requirements.txt), after Antonio's yes.
 6. Add the module to the layout in [`AGENTS.md`](../../../AGENTS.md) and its functions to
-   [`reusability.md`](../reusability.md).
+   [`reusability.md`](../reusability.md). [`structure.md`](../structure.md) changes only if the tool changes where a
+   kind of code goes or which way imports point.
 7. Add its tests in `tests/` ([`testing.md`](../testing.md)) and run the local gates
    ([`pr-and-ci.md`](../pr-and-ci.md)).

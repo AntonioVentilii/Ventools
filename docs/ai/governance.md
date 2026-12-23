@@ -54,7 +54,8 @@ Update the page in the same pull request as the change that makes it stale.
 
 | When the change | Update |
 | --------------- | ------ |
-| adds, moves, renames or splits a module | [`structure.md`](./structure.md), the layout in [`AGENTS.md`](../../AGENTS.md) |
+| adds, moves, renames or splits a module | the layout in [`AGENTS.md`](../../AGENTS.md) |
+| changes where a kind of code goes or which way imports point | [`structure.md`](./structure.md) |
 | adds a shared function, class, constant or type | [`reusability.md`](./reusability.md) |
 | adds or changes a pattern, or removes an anti-pattern | [`patterns.md`](./patterns.md) |
 | adds or changes a runtime dependency | [`requirements.txt`](../../requirements.txt), the commands in [`AGENTS.md`](../../AGENTS.md) |
