@@ -23,12 +23,13 @@ Python 3.10 or newer (`webdriver.py` builds a type union with `|` at import time
 | Command | What it does |
 | ------- | ------------ |
 | `python -m venv venv` then `pip install -r requirements.txt` | the runtime dependencies (`pywin32` is commented out: install it on Windows for `email.py`) |
+| `pip install -r requirements-dev.txt` | the same, plus the pinned tools of the quality gate |
+| `make all` | every check CI gates on; `make format` formats the code |
 | `init_project.bat` | on Windows, in a project that uses Ventools: creates the venv, installs requirements, updates submodules |
 | `python stay_up.py` | runs the keep-awake loop |
 | `python submodule_manager.py` | in a project's root: inits its submodules and checks out their branches |
 
-There are no tests, no linters and no CI yet: [`docs/ai/testing.md`](./docs/ai/testing.md) and
-[`docs/ai/pr-and-ci.md`](./docs/ai/pr-and-ci.md) say what to run until they land.
+What each check covers: [`docs/ai/pr-and-ci.md`](./docs/ai/pr-and-ci.md).
 
 ## Layout
 
@@ -51,6 +52,9 @@ webdriver.py          firefox(), chromedriver_path(), geckodriver_path(): Seleni
 stay_up.py            keep-awake script
 submodule_manager.py  git submodule helper script
 init_project.bat      Windows setup script for a project that uses Ventools
+Makefile              the local gates, as CI runs them
+pyproject.toml        settings and baselines of ruff, mypy and pytest (no package metadata)
+.github/              the CI workflow and the script behind `make limits`
 ```
 
 Where new code goes and which way imports point: [`docs/ai/structure.md`](./docs/ai/structure.md).

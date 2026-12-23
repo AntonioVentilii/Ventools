@@ -5,7 +5,7 @@
 Highest wins:
 
 1. The code on `main`.
-2. CI: the checks `main` requires (none yet).
+2. CI: the checks `main` requires ([`pr-and-ci.md`](./pr-and-ci.md#ci)).
 3. `CODEOWNERS` (none: Antonio reviews everything).
 4. These pages.
 5. [`AGENTS.md`](../../AGENTS.md) and the [code standard](./code-standard.md).
@@ -21,6 +21,7 @@ Read freely; change only when the task asks for it.
 | ---- | --- |
 | [`requirements.txt`](../../requirements.txt) | What every project using Ventools installs. A new runtime dependency needs Antonio's yes (rule 12). |
 | [`init_project.bat`](../../init_project.bat), [`submodule_manager.py`](../../submodule_manager.py) | They run in other projects' folders: they reset venvs and check out submodule branches there. |
+| [`checks.yml`](../../.github/workflows/checks.yml), [`check_limits.py`](../../.github/scripts/check_limits.py), [`pyproject.toml`](../../pyproject.toml), [`.jscpd.json`](../../.jscpd.json), [`Makefile`](../../Makefile), [`requirements-dev.txt`](../../requirements-dev.txt) | The quality gate: its limits only get stricter ([`pr-and-ci.md`](./pr-and-ci.md#baselines)). |
 | [`LICENSE`](../../LICENSE) | MIT; never change it. |
 | [`code-standard.md`](./code-standard.md) | A change to a rule is a pull request of its own. |
 
