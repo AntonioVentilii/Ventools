@@ -1,11 +1,12 @@
 # Testing
 
-There are no tests yet. The first pull request that adds one sets up what this page describes, and updates it.
+Only [`finance.py`](../../finance.py) has tests so far: [`tests/test_finance.py`](../../tests/test_finance.py).
 
 ## Where and how
 
 - Tests go in `tests/`, one file per module (`tests/test_finance.py` for `finance.py`, `tests/bbg/` for the
-  package), written for `pytest`.
+  package), written for `pytest`. Each test folder has an `__init__.py`: that is what makes pytest put the
+  repository root on the import path, so a test can `import finance`.
 - Test through the public functions, not private details (rule 10).
 - Nothing real happens in a test: no network, no Outlook, no keyring, no dialog, no Bloomberg session, no mouse or
   keyboard. Replace them with fakes or `monkeypatch` at the import the module uses (`finance.requests.get`,
@@ -19,7 +20,7 @@ There are no tests yet. The first pull request that adds one sets up what this p
 
 ## Commands
 
-From the repository root, once the first test lands:
+From the repository root (`make test` runs the same):
 
 ```bash
 pytest
