@@ -94,6 +94,23 @@ def geckodriver_path() -> str:
     return GeckoDriverManager(download_manager=download_manager()).install()
 
 
+def _is_fresh(folder: str, threshold_days: int) -> bool:
+    """
+    Tells whether a folder exists and was modified within the given number of days.
+
+    Args:
+        folder (str): The path of the folder.
+        threshold_days (int): The number of days within which the folder counts as fresh.
+
+    Returns:
+        bool: True if the folder is fresh.
+    """
+    if not os.path.exists(folder):
+        return False
+    last_modified = datetime.fromtimestamp(os.path.getmtime(folder))
+    return (datetime.now() - last_modified).days <= threshold_days
+
+
 def firefox(headless: bool = False, use_local_profile: bool = False, save_local_profile_to_cache: bool = True,
             profile_folder: str = None, download_dir: str = None, verbose: bool = False,
             copy_threshold_days: int = 7) -> webdriver.Firefox:
@@ -120,9 +137,7 @@ def firefox(headless: bool = False, use_local_profile: bool = False, save_local_
             if verbose:
                 print('Checking if Firefox local profile is fresh...')
             dst_folder = os.path.join(DEFAULT_USER_HOME_CACHE_PATH, 'firefox.profile')
-            last_modified = datetime.fromtimestamp(os.path.getmtime(dst_folder))
-            days_diff = (datetime.now() - last_modified).days
-            if days_diff <= copy_threshold_days:
+            if _is_fresh(dst_folder, copy_threshold_days):
                 if verbose:
                     print('Firefox local profile is fresh. Skipping the copy operation.')
                 profile_folder = dst_folder
