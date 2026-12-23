@@ -55,7 +55,7 @@ In the code today; do not copy them. Each is fixed in its own pull request.
 - **Commented-out code** ([`email.py`](../../email.py), [`stay_up.py`](../../stay_up.py), the string-literal
   block in [`bbg/utils.py`](../../bbg/utils.py)) (rule 9).
 - **Magic values**: blpapi data type numbers in `XmlHelper.as_value()` ([`bbg/utils.py`](../../bbg/utils.py)),
-  Outlook item types `0` and `1` ([`email.py`](../../email.py), [`email.py`](../../email.py)), the 4 minute
+  Outlook item types `0` and `1` ([`email.py`](../../email.py)), the 4 minute
   interval written twice in [`stay_up.py`](../../stay_up.py) (rule 5).
 - **Boolean flag parameters** that switch behaviour: `auto_send` and `transform_body` in `create_email()`,
   `open_question` in `dialog_prompt()`, `use_local_profile` in `firefox()` (rule 9).
