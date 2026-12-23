@@ -11,8 +11,15 @@ import win32com.client as win32
 from premailer import transform
 
 
-def create_email(html_body, subject: str = None, recipient: str = None, copy_recipient: str = None,
-                 attachments: list[str] = None, auto_send: bool = False, transform_body: bool = False):
+def create_email(
+    html_body,
+    subject: str = None,
+    recipient: str = None,
+    copy_recipient: str = None,
+    attachments: list[str] = None,
+    auto_send: bool = False,
+    transform_body: bool = False,
+):
     """
     Creates and displays an email message.
 
@@ -50,8 +57,9 @@ def create_email(html_body, subject: str = None, recipient: str = None, copy_rec
         mail.Display()
 
 
-def create_meeting(subject: str = None, recipient: str = None, start=None, end=None, all_day: bool = False,
-                   auto_send: bool = False):
+def create_meeting(
+    subject: str = None, recipient: str = None, start=None, end=None, all_day: bool = False, auto_send: bool = False
+):
     """
     Creates and displays a meeting invitation.
 

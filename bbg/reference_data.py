@@ -7,7 +7,6 @@ from bbg.utils import XmlHelper
 
 
 class ReferenceDataResponse(object):
-
     def __init__(self, request):
         self.request = request
         self.response_map = defaultdict(dict)
@@ -19,7 +18,7 @@ class ReferenceDataResponse(object):
         return self.response_map
 
     def as_frame(self):
-        """ :return: Multi-Index DataFrame """
+        """:return: Multi-Index DataFrame"""
         data = {sid: pd.Series(data) for sid, data in self.response_map.items()}
         frame = pd.DataFrame.from_dict(data, orient='index')
         # layer in any missing fields just in case
@@ -28,14 +27,22 @@ class ReferenceDataResponse(object):
 
 
 class ReferenceDataRequest(Request):
-
-    def __init__(self, sids, fields, ignore_security_error=0, ignore_field_error=0, return_formatted_value=None,
-                 use_utc_time=None, **overrides):
+    def __init__(
+        self,
+        sids,
+        fields,
+        ignore_security_error=0,
+        ignore_field_error=0,
+        return_formatted_value=None,
+        use_utc_time=None,
+        **overrides,
+    ):
         """
         response_type: (frame, map) how to return the results
         """
-        Request.__init__(self, '//blp/refdata', ignore_security_error=ignore_security_error,
-                         ignore_field_error=ignore_field_error)
+        Request.__init__(
+            self, '//blp/refdata', ignore_security_error=ignore_security_error, ignore_field_error=ignore_field_error
+        )
         self.is_single_sid = isinstance(sids, str)
         self.is_single_field = isinstance(fields, str)
         self.sids = isinstance(sids, str) and [sids] or sids
@@ -45,10 +52,12 @@ class ReferenceDataRequest(Request):
         self.overrides = overrides
 
     def __repr__(self):
-        fmtargs = dict(clz=self.__class__.__name__,
-                       sids=','.join(self.sids),
-                       fields=','.join(self.fields),
-                       overrides=','.join(['%s=%s' % (k, v) for k, v in self.overrides.items()]))
+        fmtargs = dict(
+            clz=self.__class__.__name__,
+            sids=','.join(self.sids),
+            fields=','.join(self.fields),
+            overrides=','.join(['%s=%s' % (k, v) for k, v in self.overrides.items()]),
+        )
         return '<{clz}([{sids}], [{fields}], overrides={overrides})'.format(**fmtargs)
 
     def new_response(self):

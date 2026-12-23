@@ -70,39 +70,83 @@ class Terminal(object):
         finally:
             session.stop()
 
-    def get_historical(self, sids, flds, start=None, end=None, period=None, ignore_security_error=0,
-                       ignore_field_error=0, **overrides):
-        req = HistoricalDataRequest(sids, flds, start=start, end=end, period=period,
-                                    ignore_security_error=ignore_security_error,
-                                    ignore_field_error=ignore_field_error,
-                                    **overrides)
+    def get_historical(
+        self, sids, flds, start=None, end=None, period=None, ignore_security_error=0, ignore_field_error=0, **overrides
+    ):
+        req = HistoricalDataRequest(
+            sids,
+            flds,
+            start=start,
+            end=end,
+            period=period,
+            ignore_security_error=ignore_security_error,
+            ignore_field_error=ignore_field_error,
+            **overrides,
+        )
         return self.execute(req)
 
     def get_reference_data(self, sids, flds, ignore_security_error=0, ignore_field_error=0, **overrides):
-        req = ReferenceDataRequest(sids, flds, ignore_security_error=ignore_security_error,
-                                   ignore_field_error=ignore_field_error, **overrides)
+        req = ReferenceDataRequest(
+            sids, flds, ignore_security_error=ignore_security_error, ignore_field_error=ignore_field_error, **overrides
+        )
         return self.execute(req)
 
-    def get_intraday_tick(self, sid, events='TRADE', start=None, end=None, include_condition_codes=None,
-                          include_nonplottable_events=None, include_exchange_codes=None, return_eids=None,
-                          include_broker_codes=None, include_rsp_codes=None, include_bic_mic_codes=None):
-        req = IntradayTickRequest(sid, start=start, end=end, events=events,
-                                  include_condition_codes=include_condition_codes,
-                                  include_non_plottable_events=include_nonplottable_events,
-                                  include_exchange_codes=include_exchange_codes,
-                                  return_eids=return_eids, include_broker_codes=include_broker_codes,
-                                  include_rsp_codes=include_rsp_codes,
-                                  include_bic_mic_codes=include_bic_mic_codes)
+    def get_intraday_tick(
+        self,
+        sid,
+        events='TRADE',
+        start=None,
+        end=None,
+        include_condition_codes=None,
+        include_nonplottable_events=None,
+        include_exchange_codes=None,
+        return_eids=None,
+        include_broker_codes=None,
+        include_rsp_codes=None,
+        include_bic_mic_codes=None,
+    ):
+        req = IntradayTickRequest(
+            sid,
+            start=start,
+            end=end,
+            events=events,
+            include_condition_codes=include_condition_codes,
+            include_non_plottable_events=include_nonplottable_events,
+            include_exchange_codes=include_exchange_codes,
+            return_eids=return_eids,
+            include_broker_codes=include_broker_codes,
+            include_rsp_codes=include_rsp_codes,
+            include_bic_mic_codes=include_bic_mic_codes,
+        )
         return self.execute(req)
 
-    def get_intraday_bar(self, sid, event='TRADE', start=None, end=None, interval=None, gap_fill_initial_bar=None,
-                         return_eids=None, adjustment_normal=None, adjustment_abnormal=None, adjustment_split=None,
-                         adjustment_follow_dpdf=None):
-        req = IntradayBarRequest(sid, start=start, end=end, event=event, interval=interval,
-                                 gap_fill_initial_bar=gap_fill_initial_bar,
-                                 return_eids=return_eids, adjustment_normal=adjustment_normal,
-                                 adjustment_split=adjustment_split,
-                                 adjustment_abnormal=adjustment_abnormal, adjustment_follow_dpdf=adjustment_follow_dpdf)
+    def get_intraday_bar(
+        self,
+        sid,
+        event='TRADE',
+        start=None,
+        end=None,
+        interval=None,
+        gap_fill_initial_bar=None,
+        return_eids=None,
+        adjustment_normal=None,
+        adjustment_abnormal=None,
+        adjustment_split=None,
+        adjustment_follow_dpdf=None,
+    ):
+        req = IntradayBarRequest(
+            sid,
+            start=start,
+            end=end,
+            event=event,
+            interval=interval,
+            gap_fill_initial_bar=gap_fill_initial_bar,
+            return_eids=return_eids,
+            adjustment_normal=adjustment_normal,
+            adjustment_split=adjustment_split,
+            adjustment_abnormal=adjustment_abnormal,
+            adjustment_follow_dpdf=adjustment_follow_dpdf,
+        )
         return self.execute(req)
 
     def get_screener(self, name, group='General', type_='GLOBAL', asof=None, language=None):
@@ -111,7 +155,6 @@ class Terminal(object):
 
 
 class SyncSubscription(object):
-
     def __init__(self, tickers, fields, interval=None, host='localhost', port=8194):
         self.fields = isinstance(fields, str) and [fields] or fields
         self.tickers = isinstance(tickers, str) and [tickers] or tickers

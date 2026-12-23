@@ -1,5 +1,4 @@
 class Request(object):
-
     def __init__(self, svc_name, ignore_security_error=0, ignore_field_error=0):
         self.field_errors = []
         self.security_errors = []
@@ -52,5 +51,5 @@ class Request(object):
             request.set(fld, val)
 
     def set_response(self, response):
-        """Set the response to handle and store the results """
+        """Set the response to handle and store the results"""
         self.response = response

@@ -7,7 +7,6 @@ from bbg.utils import XmlHelper
 
 
 class EQSResponse(object):
-
     def __init__(self, request):
         self.request = request
         self.response_map = defaultdict(dict)
@@ -19,13 +18,12 @@ class EQSResponse(object):
         return self.response_map
 
     def as_frame(self):
-        """ :return: Multi-Index DataFrame """
+        """:return: Multi-Index DataFrame"""
         data = {sid: pd.Series(data) for sid, data in self.response_map.items()}
         return pd.DataFrame.from_dict(data, orient='index')
 
 
 class EQSRequest(Request):
-
     def __init__(self, name, type_='GLOBAL', group='General', asof=None, language=None):
         super(EQSRequest, self).__init__('//blp/refdata')
         self.name = name
@@ -35,11 +33,7 @@ class EQSRequest(Request):
         self.language = language
 
     def __repr__(self):
-        fmtargs = dict(clz=self.__class__.__name__,
-                       name=self.name,
-                       type=self.type,
-                       group=self.group,
-                       asof=self.asof)
+        fmtargs = dict(clz=self.__class__.__name__, name=self.name, type=self.type, group=self.group, asof=self.asof)
         return '<{clz}({name}, type={type}, group={group}, asof={asof})'.format(**fmtargs)
 
     def new_response(self):

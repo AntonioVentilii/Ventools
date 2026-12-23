@@ -59,7 +59,7 @@ class CustomHttpClient(HttpClient):
         Returns:
             Response: The response object from the GET request.
         """
-        log("The call will be done with custom HTTP client")
+        log('The call will be done with custom HTTP client')
         return requests.get(url, params, **kwargs, proxies=CUSTOM_PROXIES)
 
 
@@ -94,9 +94,15 @@ def geckodriver_path() -> str:
     return GeckoDriverManager(download_manager=download_manager()).install()
 
 
-def firefox(headless: bool = False, use_local_profile: bool = False, save_local_profile_to_cache: bool = True,
-            profile_folder: str = None, download_dir: str = None, verbose: bool = False,
-            copy_threshold_days: int = 7) -> webdriver.Firefox:
+def firefox(
+    headless: bool = False,
+    use_local_profile: bool = False,
+    save_local_profile_to_cache: bool = True,
+    profile_folder: str = None,
+    download_dir: str = None,
+    verbose: bool = False,
+    copy_threshold_days: int = 7,
+) -> webdriver.Firefox:
     """
     Creates a Firefox WebDriver instance with custom options.
 
@@ -139,7 +145,7 @@ def firefox(headless: bool = False, use_local_profile: bool = False, save_local_
             profile_folder = src_folder
     options = Options()
     if headless:
-        options.add_argument("-headless")
+        options.add_argument('-headless')
     if profile_folder:
         options.add_argument('-profile')
         options.add_argument(profile_folder)

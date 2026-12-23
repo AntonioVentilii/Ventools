@@ -15,7 +15,6 @@ FieldError = namedtuple('FieldError', FieldErrorAttrs)
 
 
 class XmlHelper(object):
-
     @staticmethod
     def security_iter(node_arr):
         """
@@ -36,7 +35,7 @@ class XmlHelper(object):
 
     @staticmethod
     def message_iter(evt):
-        """ provide a message iterator which checks for a response error prior to returning """
+        """provide a message iterator which checks for a response error prior to returning"""
         for msg in evt:
             if LOGGER.isEnabledFor(logging.DEBUG):
                 LOGGER.debug(msg.toString())
@@ -64,7 +63,7 @@ class XmlHelper(object):
 
     @staticmethod
     def as_value(ele):
-        """ convert the specified element as a python value """
+        """convert the specified element as a python value"""
         dtype = ele.datatype()
         # print '%s = %s' % (ele.name(), dtype)
         if dtype in (1, 2, 3, 4, 5, 6, 7, 9, 12):
@@ -90,8 +89,13 @@ class XmlHelper(object):
             else:
                 v = ele.getValue()
                 now = pd.datetime.now()
-                return datetime(year=now.year, month=now.month, day=now.day, hour=v.hour, minute=v.minute,
-                                second=v.second).time() if v else np.nan
+                return (
+                    datetime(
+                        year=now.year, month=now.month, day=now.day, hour=v.hour, minute=v.minute, second=v.second
+                    ).time()
+                    if v
+                    else np.nan
+                )
         elif dtype == 13:  # Datetime
             if ele.isNull():
                 return pd.NaT
@@ -110,7 +114,7 @@ class XmlHelper(object):
 
     @staticmethod
     def get_child_value(parent, name, allow_missing=0):
-        """ return the value of the child element with name in the parent Element """
+        """return the value of the child element with name in the parent Element"""
         if not parent.hasElement(name):
             if allow_missing:
                 return np.nan
@@ -121,7 +125,7 @@ class XmlHelper(object):
 
     @staticmethod
     def get_child_values(parent, names):
-        """ return a list of values for the specified child fields. If field not in Element then replace with nan. """
+        """return a list of values for the specified child fields. If field not in Element then replace with nan."""
         vals = []
         for name in names:
             if parent.hasElement(name):
@@ -132,7 +136,7 @@ class XmlHelper(object):
 
     @staticmethod
     def as_security_error(node, secid):
-        """ convert the securityError element to a SecurityError """
+        """convert the securityError element to a SecurityError"""
         assert node.name() == 'securityError'
         src = XmlHelper.get_child_value(node, 'source')
         code = XmlHelper.get_child_value(node, 'code')
@@ -143,7 +147,7 @@ class XmlHelper(object):
 
     @staticmethod
     def as_field_error(node, secid):
-        """ convert a fieldExceptions element to a FieldError or FieldError array """
+        """convert a fieldExceptions element to a FieldError or FieldError array"""
         assert node.name() == 'fieldExceptions'
         if node.isArray():
             return [XmlHelper.as_field_error(node.getValue(_), secid) for _ in range(node.numValues())]
@@ -155,12 +159,13 @@ class XmlHelper(object):
             cat = XmlHelper.get_child_value(info, 'category')
             msg = XmlHelper.get_child_value(info, 'message')
             subcat = XmlHelper.get_child_value(info, 'subcategory')
-            return FieldError(security=secid, field=fld, source=src, code=code, category=cat, message=msg,
-                              subcategory=subcat)
+            return FieldError(
+                security=secid, field=fld, source=src, code=code, category=cat, message=msg, subcategory=subcat
+            )
 
     @staticmethod
     def get_security_error(node):
-        """ return a SecurityError if the specified securityData element has one, else return None """
+        """return a SecurityError if the specified securityData element has one, else return None"""
         assert node.name() == 'securityData' and not node.isArray()
         if node.hasElement('securityError'):
             secid = XmlHelper.get_child_value(node, 'security')
@@ -171,7 +176,7 @@ class XmlHelper(object):
 
     @staticmethod
     def get_field_errors(node):
-        """ return a list of FieldErrors if the specified securityData element has field errors """
+        """return a list of FieldErrors if the specified securityData element has field errors"""
         assert node.name() == 'securityData' and not node.isArray()
         node_arr = node.getElement('fieldExceptions')
         if node_arr.numValues() > 0:

@@ -7,7 +7,6 @@ from bbg.utils import XmlHelper
 
 
 class HistoricalDataResponse(object):
-
     def __init__(self, request):
         self.request = request
         self.response_map = {}
@@ -22,7 +21,7 @@ class HistoricalDataResponse(object):
         return self.response_map
 
     def as_frame(self):
-        """ :return: Multi-Index DataFrame """
+        """:return: Multi-Index DataFrame"""
         sids, frames = self.response_map.keys(), self.response_map.values()
         frame = pd.concat(frames, keys=sids, axis=1)
         return frame
@@ -52,14 +51,33 @@ class HistoricalDataRequest(Request):
     calendar_code_override: 2 letter county iso code
     """
 
-    def __init__(self, sids, fields, start=None, end=None, period=None, ignore_security_error=0,
-                 ignore_field_error=0, period_adjustment=None, currency=None, override_option=None,
-                 pricing_option=None, non_trading_day_fill_option=None, non_trading_day_fill_method=None,
-                 max_data_points=None, adjustment_normal=None, adjustment_abnormal=None, adjustment_split=None,
-                 adjustment_follow_DPDF=None, calendar_code_override=None, **overrides):
+    def __init__(
+        self,
+        sids,
+        fields,
+        start=None,
+        end=None,
+        period=None,
+        ignore_security_error=0,
+        ignore_field_error=0,
+        period_adjustment=None,
+        currency=None,
+        override_option=None,
+        pricing_option=None,
+        non_trading_day_fill_option=None,
+        non_trading_day_fill_method=None,
+        max_data_points=None,
+        adjustment_normal=None,
+        adjustment_abnormal=None,
+        adjustment_split=None,
+        adjustment_follow_DPDF=None,
+        calendar_code_override=None,
+        **overrides,
+    ):
 
-        Request.__init__(self, '//blp/refdata', ignore_security_error=ignore_security_error,
-                         ignore_field_error=ignore_field_error)
+        Request.__init__(
+            self, '//blp/refdata', ignore_security_error=ignore_security_error, ignore_field_error=ignore_field_error
+        )
         period = period or 'DAILY'
         assert period in ('DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY', 'SEMI-ANNUAL', 'YEARLY')
         self.is_single_sid = is_single_sid = isinstance(sids, str)
@@ -84,13 +102,14 @@ class HistoricalDataRequest(Request):
         self.overrides = overrides
 
     def __repr__(self):
-        fmtargs = dict(clz=self.__class__.__name__,
-                       symbols=','.join(self.sids),
-                       fields=','.join(self.fields),
-                       start=self.start.strftime('%Y-%m-%d'),
-                       end=self.end.strftime('%Y-%m-%d'),
-                       period=self.period,
-                       )
+        fmtargs = dict(
+            clz=self.__class__.__name__,
+            symbols=','.join(self.sids),
+            fields=','.join(self.fields),
+            start=self.start.strftime('%Y-%m-%d'),
+            end=self.end.strftime('%Y-%m-%d'),
+            period=self.period,
+        )
         # TODO: add self.overrides if defined
         return '<{clz}([{symbols}], [{fields}], start={start}, end={end}, period={period}'.format(**fmtargs)
 
@@ -123,7 +142,7 @@ class HistoricalDataRequest(Request):
         return request
 
     def on_security_data_node(self, node):
-        """process a securityData node - FIXME: currently not handling relateDate node """
+        """process a securityData node - FIXME: currently not handling relateDate node"""
         sid = XmlHelper.get_child_value(node, 'security')
         farr = node.getElement('fieldData')
         dmap = defaultdict(list)

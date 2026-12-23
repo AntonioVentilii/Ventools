@@ -7,22 +7,7 @@ target-version = "py310"
 [tool.ruff.format]
 quote-style = "single"
 # Baseline: files not yet formatted. Only shrinks; a file leaves the list once formatted.
-exclude = [
-    "bbg/eqs.py",
-    "bbg/historical_data.py",
-    "bbg/intraday_bar.py",
-    "bbg/intraday_tick.py",
-    "bbg/logger.py",
-    "bbg/reference_data.py",
-    "bbg/request.py",
-    "bbg/terminal.py",
-    "bbg/utils.py",
-    "email.py",
-    "finance.py",
-    "prompt.py",
-    "submodule_manager.py",
-    "webdriver.py",
-]
+exclude = ["bbg/intraday_bar.py", "bbg/intraday_tick.py", "finance.py"]
 
 [tool.ruff.lint]
 select = [
