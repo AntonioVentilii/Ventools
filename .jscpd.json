@@ -1,0 +1,8 @@
+{
+  "format": ["python"],
+  "minTokens": 50,
+  "threshold": 0.4,
+  "reporters": ["console"],
+  "ignore": ["**/venv/**", "**/.venv/**", "**/tests/**"],
+  "gitignore": true
+}
